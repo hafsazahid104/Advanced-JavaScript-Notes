@@ -172,5 +172,98 @@ let quotient = divide(12,7);
 console.log(quotient);
 // if we want to import all the function from a filr we can use :
 import * as utility from "./utility.js";
-// to access we can use :
+// to access functions we can use :
 let mul = utility.multiply(6,7,8);
+
+//asynchronous javascript
+//A Callback is afunction passed as an argument to another function
+function getdata(id,nextdata){
+        setTimeout(() => {
+        console.log("data",id);
+        if(nextdata){
+            nextdata();
+        }
+    },2000); 
+}
+//Call Back Hell -> nested callbacks stacked on one another
+getdata(1,() => {
+    getdata(2 , () =>{
+        getdata(3,() =>{
+            getdata(4);
+        });
+    });
+});
+//Promises are for eventual completion of the task.Use to resolve callback hell
+function async(){
+    return new Promise((resolve,reject) => {
+        setTimeout(() =>{
+            console.log("data");
+             resolve("success");
+        }, 2000);
+
+    });
+}
+function async1(){
+    return new Promise((resolve,reject) => {
+        setTimeout(() => {
+            console.log("data");
+             resolve("succes");
+        }, 2000);
+
+    });
+}
+async().then((res) => {
+    console.log(res);
+    async1().then((res) => {
+        console.log(res);
+    });
+});
+//resolving call back hell using promises
+
+function get_data(id){
+    return new Promise((resolve,reject) =>{
+        setTimeout(() => {
+        console.log("data",id);
+        resolve("success");
+    },2000);
+    }); 
+}
+get_data(1).then(() => {
+    get_data(2).then(() =>{
+        get_data(3).then(() =>{
+
+        });
+    });
+});
+// Aysnc and await
+// Async function always returns a Promise
+// Await pauses the execution of its surronding async function
+
+function api(){
+    return new Promise((resolve,reject) => {
+        setTimeout(() => {
+            console.log("gettting data......");
+            resolve("success");
+        },2000);
+    });
+}
+async function getdata2(){
+    await api();
+    await api();
+}
+getdata2();
+
+// Error handling : 
+let a = 2;
+let b = 5;
+console.log(a+b);
+console.log(a-b);
+console.log(a*b);
+console.log(a%b);
+try{
+console.log(a/c);
+}catch(err){
+console.log(err);
+}
+console.log(a**b);
+
